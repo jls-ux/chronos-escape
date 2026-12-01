@@ -1,10 +1,11 @@
 :root{
     /*couleurs*/
-    --color-main:rgb(10, 10, 95);
-    --color-sec:rgb(161, 161, 38);
-    --color-ter:rgb(33, 33, 146);
-    --color-txt1:rgb(228, 223, 223);
-    --color-dark:black;
+    --bg-color: rgb(25, 26, 47);
+    --bg-color-accent: rgb(19, 20, 34);
+    --primary: rgb(174, 163, 163);
+    --secondary: rgb(255,255,255);
+    --tertiary: rgb(0,0,0);
+    --accent-color: rgb(244, 185, 59);
     /*espaces*/
     --spacing-xs: 0.5rem;
     --spacing-sm: 1rem;
@@ -18,8 +19,7 @@
     margin: 0;
     padding: 0;
     text-decoration: none;
-    position: relative;
-    color:var(--color-txt1);
+    color:var(--secondary);
 }
 
 /*txt options*/
@@ -38,25 +38,25 @@ span,p{
 .bold{
     font-weight: bold;
 }
-.yellow{
-    color:var(--color-sec);
+.accent{
+    color:var(--accent-color);
 }
 
 /*header*/
 header{
     height: auto;
-    background-color: var(--color-main);
+    background-color: var(--bg-color-accent);
     padding: var(--spacing-sm) 5vw;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-bottom: 4px solid;
-    border-color: var(--color-ter);
+    border-bottom: 1px solid;
+    border-color: var(--primary);
 }
 
 /*main*/
 main{
-    background-color: var(--color-main);
+    background-color: var(--bg-color-accent);
     padding: 5vh 5vw;
 }
 
@@ -65,16 +65,16 @@ main{
     flex-direction: column;
     gap: var(--spacing-md);
     padding: var(--spacing-md) 0;
-
 }
 
 /*cartes*/
 .card{
-    background-color: var(--color-ter);
+    background-color: var(--bg-color);
     border-radius: 10px;
     width: xx;
     padding: var(--spacing-sm) 0;
     margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--primary);
 }
 .card > *:not(img){
     padding: 0 var(--spacing-sm);
@@ -89,16 +89,40 @@ main{
     width: 80%;
     margin: var(--spacing-sm) 10% 0 10%;
     padding: var(--spacing-xs) 0;
-    background-color: var(--color-sec);
+    background-color: var(--accent-color);
     border-radius: 5px;
     text-align: center;
-    color: var(--color-dark);
+    color: var(--tertiary);
 }
 
 .card .diff{
     margin-bottom: var(--spacing-md);
 }
 
+input[type=range].range{
+    background: var(--bg-color-accent);
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+}
+ 
+input[type=range].range::-moz-range-track {
+  border-radius: 10%;
+  background-color: none;
+}
+input[type=range].range::-moz-range-thumb{
+    border: none;
+    background: transparent;
+}
+input[type=range].range::-moz-range-progress{
+    background: var(--accent-color);
+    height: 100%;
+    border-radius: 10px;
+} 
+.card img{
+    display: block;
+    height: 0px;
+    overflow: hidden;
+}
 /* c'etait une bonne idée mais sa marche pas rip
 
 .card .diff::before{
@@ -126,4 +150,5 @@ main{
 .card .range{
     left: 5vw;
     width: 70vw;
+    position: relative;
 }
