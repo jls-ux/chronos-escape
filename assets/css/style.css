@@ -60,6 +60,19 @@ main{
     padding: 5vh 5vw;
 }
 
+.genre{
+    display: flex;
+    width: 100%;
+    padding: 5% 0 0;
+    justify-content: space-around;
+}
+
+.genre a{
+    padding: 1em;
+    background-color: var(--accent-color);
+    border-radius: 20px;
+}
+
 /*la ou ya les cartes*/
 .cardhold{
     flex-direction: column;
@@ -99,10 +112,15 @@ main{
     margin-bottom: var(--spacing-md);
 }
 
+/* les barres */
+
 input[type=range].range{
     background: var(--bg-color-accent);
     border-radius: 10px;
     border: 1px solid var(--primary);
+    padding: 0;
+    width: 80%;
+    margin: 0 4%;
 }
  
 input[type=range].range::-moz-range-track {
@@ -123,8 +141,8 @@ input[type=range].range::-moz-range-progress{
     height: 0px;
     overflow: hidden;
 }
-/* c'etait une bonne idée mais sa marche pas rip
 
+/* c'etait une bonne idée mais sa marche pas rip
 .card .diff::before{
     background-color:var(--color-main);
     content: "";
@@ -151,4 +169,32 @@ input[type=range].range::-moz-range-progress{
     left: 5vw;
     width: 70vw;
     position: relative;
+}
+
+/* fin barres */
+
+/* responsive */
+
+@media screen and (min-width: 600px){
+    .cardhold{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .card{
+        width: 42vw;
+    }
+    .card input[type="range"]{
+        margin: 0 ;
+        max-width: 75%;
+
+    }
+    .genre {
+        justify-content: left;
+        gap: 2em;
+    }
+    .genre a{
+        padding: 1em 2em;
+    }
 }
