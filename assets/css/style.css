@@ -20,6 +20,7 @@
     padding: 0;
     text-decoration: none;
     color:var(--secondary);
+    list-style: none;
 }
 
 /*txt options*/
@@ -52,6 +53,11 @@ header{
     justify-content: space-between;
     border-bottom: 1px solid;
     border-color: var(--primary);
+}
+
+.disabled{
+    color: var(--primary);
+    font-style: italic;
 }
 
 /*main*/
@@ -173,6 +179,19 @@ input[type=range].range::-moz-range-progress{
 
 /* fin barres */
 
+/* footer */
+
+footer{
+    background-color: var(--bg-color-accent);
+    border-top: 1px solid var(--secondary);
+    display: flex;
+    justify-content: space-around;
+    padding: 2em ;
+    flex-direction: column;
+    gap: 1em;
+}
+
+
 /* responsive */
 
 @media screen and (min-width: 600px){
@@ -183,12 +202,22 @@ input[type=range].range::-moz-range-progress{
     }
     
     .card{
-        width: 42vw;
-    }
+        min-width: 27vw;
+        flex: 1;
+        height: 55vh;
+        padding-top: 0;
+    } 
     .card input[type="range"]{
         margin: 0 ;
         max-width: 75%;
+        left: 12%;
 
+    }
+    .card img{
+        height: 20%;
+        margin-bottom: 1em;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
     }
     .genre {
         justify-content: left;
@@ -196,5 +225,8 @@ input[type=range].range::-moz-range-progress{
     }
     .genre a{
         padding: 1em 2em;
+    }
+    footer{
+        flex-direction: row;
     }
 }
