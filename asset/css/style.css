@@ -118,7 +118,41 @@ section.rooms div.rooms-container .graycolor{
     font-size: 1.25rem;
 }
 
+section.info{
+    padding: 5% 10%;
+}
+section.info div.info-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10%;
+}
+section.info div.info-container div{
+    border-color: rgba(51, 48, 48, 0.381);
+    border-style: solid;
+    width: 100%;
+    margin-top: 10%;
+    border-radius: 10px;
+    padding: 5%  10%;
+    background-color: var(--bg-color-accent);
+}
+section.info div.info-container div h3{
+    margin-bottom: 5%;
+}
+
 /* SECTION AVIS */
+section.reviews{
+    padding: 5% 10%;
+    background-color: var(--bg-color-accent);
+}
+section.reviews div.reviews-container{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 10%;
+}
+section.reviews div.reviews-container div{
+    background-color: var(--bg-color);
+    padding: 5%;
+}
 
 /* FOOTER */
 footer{
