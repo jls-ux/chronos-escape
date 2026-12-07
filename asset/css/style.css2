@@ -1,0 +1,232 @@
+:root{
+    /*couleurs*/
+    --bg-color: rgb(25, 26, 47);
+    --bg-color-accent: rgb(19, 20, 34);
+    --primary: rgb(174, 163, 163);
+    --secondary: rgb(255,255,255);
+    --tertiary: rgb(0,0,0);
+    --accent-color: rgb(244, 185, 59);
+    /*espaces*/
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+}
+
+/*efface les obstacles*/
+*{
+    margin: 0;
+    padding: 0;
+    text-decoration: none;
+    color:var(--secondary);
+    list-style: none;
+}
+
+/*txt options*/
+h1{
+    font-size: 2em;
+}
+h2{
+    font-size: 3em;
+}
+h3{
+    font-size: 1.5em;
+}
+span,p{
+    font-size: 1em;
+}
+.bold{
+    font-weight: bold;
+}
+.accent{
+    color:var(--accent-color);
+}
+
+/*header*/
+header{
+    height: auto;
+    background-color: var(--bg-color-accent);
+    padding: var(--spacing-sm) 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid;
+    border-color: var(--primary);
+}
+
+.disabled{
+    color: var(--primary);
+    font-style: italic;
+}
+
+/*main*/
+main{
+    background-color: var(--bg-color-accent);
+    padding: 5vh 5vw;
+}
+
+.genre{
+    display: flex;
+    width: 100%;
+    padding: 5% 0 0;
+    justify-content: space-around;
+}
+
+.genre a{
+    padding: 1em;
+    background-color: var(--accent-color);
+    border-radius: 20px;
+}
+
+/*la ou ya les cartes*/
+.cardhold{
+    flex-direction: column;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) 0;
+}
+
+/*cartes*/
+.card{
+    background-color: var(--bg-color);
+    border-radius: 10px;
+    width: xx;
+    padding: var(--spacing-sm) 0;
+    margin-bottom: var(--spacing-lg);
+    border: 1px solid var(--primary);
+}
+.card > *:not(img){
+    padding: 0 var(--spacing-sm);
+}
+.card div{
+    display: grid;
+    grid-template-rows: 1fr 2fr 1fr 2fr;
+    grid-template-columns: 1fr 1fr;
+
+}
+.card .but{
+    width: 80%;
+    margin: var(--spacing-sm) 10% 0 10%;
+    padding: var(--spacing-xs) 0;
+    background-color: var(--accent-color);
+    border-radius: 5px;
+    text-align: center;
+    color: var(--tertiary);
+}
+
+.card .diff{
+    margin-bottom: var(--spacing-md);
+}
+
+/* les barres */
+
+input[type=range].range{
+    background: var(--bg-color-accent);
+    border-radius: 10px;
+    border: 1px solid var(--primary);
+    padding: 0;
+    width: 80%;
+    margin: 0 4%;
+}
+ 
+input[type=range].range::-moz-range-track {
+  border-radius: 10%;
+  background-color: none;
+}
+input[type=range].range::-moz-range-thumb{
+    border: none;
+    background: transparent;
+}
+input[type=range].range::-moz-range-progress{
+    background: var(--accent-color);
+    height: 100%;
+    border-radius: 10px;
+} 
+.card img{
+    display: block;
+    height: 0px;
+    overflow: hidden;
+}
+
+/* c'etait une bonne idée mais sa marche pas rip
+.card .diff::before{
+    background-color:var(--color-main);
+    content: "";
+    border-radius: 8px;
+    width: 80%;
+    height: var(--spacing-sm);
+    left: 10%;
+    position: absolute;
+    top: var(--spacing-lg);
+}
+.card .diff::after{
+    background-color:var(--color-sec);
+    content: "";
+    border-radius: 8px;
+    width: 60%;
+    height: var(--spacing-sm);
+    left: 10%;
+    z-index: 4;
+    position: absolute;
+    top: var(--spacing-lg);
+} */
+
+.card .range{
+    left: 5vw;
+    width: 70vw;
+    position: relative;
+}
+
+/* fin barres */
+
+/* footer */
+
+footer{
+    background-color: var(--bg-color-accent);
+    border-top: 1px solid var(--secondary);
+    display: flex;
+    justify-content: space-around;
+    padding: 2em ;
+    flex-direction: column;
+    gap: 1em;
+}
+
+
+/* responsive */
+
+@media screen and (min-width: 600px){
+    .cardhold{
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+    
+    .card{
+        min-width: 27vw;
+        flex: 1;
+        height: 55vh;
+        padding-top: 0;
+    } 
+    .card input[type="range"]{
+        margin: 0 ;
+        max-width: 75%;
+        left: 12%;
+
+    }
+    .card img{
+        height: 20%;
+        margin-bottom: 1em;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+    }
+    .genre {
+        justify-content: left;
+        gap: 2em;
+    }
+    .genre a{
+        padding: 1em 2em;
+    }
+    footer{
+        flex-direction: row;
+    }
+}
