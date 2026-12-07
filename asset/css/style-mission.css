@@ -90,10 +90,13 @@ main{
 .card{
     background-color: var(--bg-color);
     border-radius: 10px;
-    width: xx;
+    width: 100vh;
     padding: var(--spacing-sm) 0;
     margin-bottom: var(--spacing-lg);
     border: 1px solid var(--primary);
+    img{
+        width: 100%;
+    }
 }
 .card > *:not(img){
     padding: 0 var(--spacing-sm);
